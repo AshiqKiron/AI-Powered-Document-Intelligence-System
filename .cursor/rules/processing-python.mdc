@@ -1,0 +1,24 @@
+---
+description: Python OCR, extraction, validation pipeline
+globs: processing/**/*
+alwaysApply: false
+---
+
+# Processing (Python 3.11+)
+
+## Pipeline
+
+- Entry: `run_pipeline()` in `processing/pipeline.py` — read → chunk → extract → validate → optional embeddings
+- Readers: PDF (PyMuPDF + per-page OCR fallback), images (Tesseract), spreadsheets (pandas)
+- LLM: `llm_extractor.py` via Groq/OpenAI-compatible API; heuristic fallback when no API key
+
+## Extraction & validation
+
+- JSON keys: invoice_number, invoice_date, supplier_name, customer_name, subtotal, tax, total, currency, line_items, confidence
+- `validate_extraction()` returns issues with `code`, `severity`, `message` — do not swallow ERROR-level problems
+- Large PDFs: page-iteration only; avoid loading full rasterized doc into memory
+
+## CLI & tests
+
+- `python -m processing.cli` for subprocess contract used by Nest worker
+- pytest under `processing/tests/`; run with `PYTHONPATH=.` from `processing/`

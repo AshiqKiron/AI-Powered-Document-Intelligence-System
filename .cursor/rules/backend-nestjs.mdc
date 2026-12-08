@@ -1,0 +1,27 @@
+---
+description: NestJS API, Prisma, BullMQ worker conventions
+globs: backend/**/*
+alwaysApply: false
+---
+
+# Backend (NestJS)
+
+## Patterns
+
+- Modules per domain (`documents`, `search`, `verification`, `worker`)
+- DTOs + class-validator at controller boundaries; business logic in services
+- Worker jobs call Python: `processing/processing/cli.py` with file path + mime — preserve stdout JSON shape expected by worker persistence
+
+## Database
+
+- Prisma schema is source of truth; run migrations after schema edits
+- pgvector chunks power semantic search; keyword path must work without OpenAI embeddings
+
+## Config
+
+- Read secrets from `ConfigService` / env only — never hardcode keys
+- Mirror new env vars in `backend/.env.example`
+
+## Testing
+
+- Jest unit tests colocated as `*.spec.ts`; mock Prisma/queue for service tests

@@ -1,0 +1,15 @@
+node_modules/
+dist/
+.next/
+.env
+.env.local
+*.pyc
+__pycache__/
+.venv/
+venv/
+uploads/
+*.log
+coverage/
+.pytest_cache/
+.DS_Store
+prisma/migrations/**/migration.sql.bak

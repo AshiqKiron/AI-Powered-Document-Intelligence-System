@@ -1,0 +1,22 @@
+---
+description: Next.js App Router review UI
+globs: frontend/**/*
+alwaysApply: false
+---
+
+# Frontend (Next.js 14)
+
+## Conventions
+
+- App Router under `frontend/app/`; functional React components, TypeScript strict
+- API base URL from env (`NEXT_PUBLIC_API_URL`); send `x-api-key` on fetches
+- Dev server: port **5000** (see `package.json`)
+
+## UX scope
+
+- Upload, document list/detail, status polling, corrections PATCH, search — keep API types in sync with Nest DTOs
+- Prefer server-friendly fetch in pages; avoid pulling heavy deps for simple forms
+
+## Build
+
+- Exclude `.next/` from git; run `npm run build` after routing or env contract changes

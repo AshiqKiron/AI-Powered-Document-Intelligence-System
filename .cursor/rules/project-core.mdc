@@ -1,0 +1,32 @@
+---
+description: Monorepo layout, runtime, and global constraints for Document Intelligence
+alwaysApply: true
+---
+
+# Document Intelligence — core context
+
+## Layout
+
+- `backend/` — NestJS API (port 3001), Prisma, BullMQ; worker via `npm run start:worker`
+- `processing/` — Python OCR/parsing/LLM/validation; invoked as subprocess from worker
+- `frontend/` — Next.js UI on port **5000** (`npm run dev`)
+- `docs/` — architecture, schema, prompts, evaluation
+- `scripts/evaluate.py` — labeled-dataset metrics (run from `processing/` venv with `PYTHONPATH=.`)
+
+## Non‑negotiables
+
+- Never commit `.env`, `.env.local`, or real API keys; use `.env.example` templates
+- Extraction must **not invent** fields — use `null` / omit when unknown (see `docs/AI_PROMPTS.md`)
+- API auth: `x-api-key` header on data/mutating endpoints
+- Infra: `docker compose up -d` for PostgreSQL + Redis before API/worker
+
+## When changing behavior
+
+- Cross-check `docs/ARCHITECTURE.md` and `docs/DATABASE_SCHEMA.md`
+- Run `pytest` in `processing/` and `npm test` in `backend/` for touched areas
+- Keep Nest ↔ Python contract aligned: pipeline JSON keys match Prisma/worker expectations
+
+## Scope discipline
+
+- Minimal diffs; match existing naming and module boundaries
+- Do not add dependencies without clear need; prefer stdlib / existing stack

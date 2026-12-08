@@ -1,0 +1,8 @@
+INVOICE #INV-2024-001
+Invoice Date: 2024-06-01
+Supplier: Acme Supplies Ltd
+Customer: Example Corp
+
+Subtotal: $100.00
+Tax: $10.00
+Total: $110.00
